@@ -59,6 +59,7 @@ jobs:
       GITHUB_TOKEN: ${{ github.token }}
       UNIXNU_UNIQUE_CHIP_ID: ${{ secrets.UNIXNU_UNIQUE_CHIP_ID }}
       UNIXNU_LAB_PASSWORD: ${{ secrets.UNIXNU_LAB_PASSWORD }}
+      UNIXNU_LAB_USERNAME: ${{ vars.UNIXNU_LAB_USERNAME || 'unixnu' }}
     steps:
       - name: Check out device sources
         uses: actions/checkout@v4
