@@ -1686,6 +1686,11 @@ revision = "4e7314ce8fe6fd7e55b3b89087dbd467bb013993"
 command = "python3 scripts/check-sheng-dp-host.py && python3 scripts/check-sheng-dp-pipe-host.py"
 result = "The external timing query preserved the live request. Repeated family queue clears kept the CTL_1 slot pinned until confirmation or a completed stop. Both C and C++ DisplayPort core tests passed 302 checks each and the pipe suite passed 2054. External output and mirroring still need device testing."
 
+[[area.evidence]]
+kind = "source"
+reference = "board.toml"
+result = "The local 1 TB storage geometry change modifies [userdata] last_lba and the macOS runtime data_gib only; USB settings and USB kernel arguments are untouched."
+
 [[area]]
 id = "network"
 status = "implemented"
@@ -2471,6 +2476,11 @@ reference = "scripts/check-dpu9-planar-host.py"
 revision = "4e7314ce8fe6fd7e55b3b89087dbd467bb013993"
 command = "python3 scripts/check-dpu9-planar-host.py"
 result = "Regenerated 29 methods, 211 names and the original bindings for slots 100 and 471. Missing planar and original bindings were rejected. The 24A446 fixture retained its timeout callback and fallback accessors."
+
+[[area.evidence]]
+kind = "source"
+reference = "board.toml"
+result = "The local 1 TB build sets [userdata] first_lba 3094592, last_lba 257745914, lba_bytes 4096 (capacity 1,043,051,819,008 bytes) and macOS runtime data_gib 900. The root storage step uses that declared geometry to validate and report the manifest capacity."
 
 [[area]]
 id = "diagnostics"
