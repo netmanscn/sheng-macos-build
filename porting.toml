@@ -29,6 +29,16 @@ kind = "source"
 reference = "board.toml"
 result = "Implementation and configuration described in this section"
 
+[[area.evidence]]
+kind = "source"
+reference = "board.toml"
+result = "The local 1 TB build raises sheng macOS data_gib from 210 to 900. The installed 210 GiB Data remains untouched until the rebuilt sparse userdata image is installed."
+
+[[area.evidence]]
+kind = "source"
+reference = ".github/workflows/macos-lab.yml"
+result = "When root_storage is true, the macOS lab removes the restored runtime data.dbr and inputs.json before prepare-macos-install.py so the 900 GiB seed is rebuilt rather than restored from cache."
+
 
 [[area.evidence]]
 kind = "source"
