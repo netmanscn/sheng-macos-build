@@ -32,7 +32,7 @@ result = "Implementation and configuration described in this section"
 [[area.evidence]]
 kind = "source"
 reference = "board.toml"
-result = "The local 1 TB build raises sheng macOS data_gib from 210 to 900. The installed 210 GiB Data remains untouched until the rebuilt sparse userdata image is installed."
+result = "The local 1 TB build raises sheng macOS data_gib from 210 to 900 and expands [userdata] from last_lba 64007162 to 257745914, matching the tablet's 0xF2DABBB000-byte userdata partition (971.42 GiB). The installed 210 GiB Data remains untouched until the rebuilt sparse userdata image is installed."
 
 [[area.evidence]]
 kind = "source"

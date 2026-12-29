@@ -14,8 +14,10 @@
 
 
 ["userdata"]
+# This one-TB sheng reports fastboot partition-size:userdata = 0xF2DABBB000
+# (1,043,051,819,008 bytes); last_lba is the inclusive end of that entry.
 "first_lba" = 3094592
-"last_lba" = 64007162
+"last_lba" = 257745914
 "lba_bytes" = 4096
 
 
