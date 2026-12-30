@@ -270,8 +270,8 @@ jobs:
           ./unixnu defconfig "$DEFCONFIG" -D ../device --os macos-27
           ./unixnu fetch --os macos-27
           if [ '${{ inputs.root_storage }}' = true ]; then
-            # Requested fresh installation with the enlarged Data configuration:
-            # discard the old cached seed so the 900 GiB Data size is actually used.
+            # Requested fresh installation with the configured Data size:
+            # discard the old cached seed so the new size is actually used.
             rm -f "out/sheng/macos-27.3-26C5035r/${DEFCONFIG%_defconfig}/runtime/data.dbr"
             rm -f "out/sheng/macos-27.3-26C5035r/${DEFCONFIG%_defconfig}/runtime/inputs.json"
             python3 ../device/scripts/prepare-macos-install.py

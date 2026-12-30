@@ -14,9 +14,15 @@
 
 
 ["userdata"]
-# This one-TB sheng reports fastboot partition-size:userdata = 0xF2DABBB000
-# (1,043,051,819,008 bytes); last_lba is the inclusive end of that entry.
-"first_lba" = 3094592
+# Dual-system build target: these are the planned tail of the original
+# 971.4177-GiB userdata (raw LBA 3094592..257745914) after an equal split.
+# The builder's historical [userdata] key and output names still describe the
+# macOS root; the pinned ShengUfs fork selects the GPT entry named "unixnu".
+# Android keeps userdata LBA 3094592..130420218 (485.7087 GiB).
+# unixnu is LBA 130420219..257745914, 127325696 sectors, 521526050816 bytes
+# (497366 MiB = 485.708984375 GiB). The two pieces sum to the old partition.
+# This is a build-time target; the tablet GPT has not been split yet.
+"first_lba" = 130420219
 "last_lba" = 257745914
 "lba_bytes" = 4096
 
@@ -373,10 +379,12 @@ ramdisk_max_bytes = 199229440
 # The macOS seed keeps the Data template's owners, so it is made as root (runtime.py prints the command).
 "data_seed_tool" = "scripts/make-macos-data-seed.py"
 "skip_setup" = true
-# The persistent Data store sits below the 1 GiB log reserve at the end of userdata and must clear the root image
-# (16.4 GiB with OS, SystemOS, App and their .vroot tables). 215 GiB overlapped it by 36 MiB; 210 GiB leaves 5 GiB.
-# This 1 TB tablet (userdata 971.42 GiB) uses 900 GiB, leaving about 54 GiB for root image, log reserve and margin.
-"data_gib" = 900
+# The persistent Data store sits below the 1 GiB log reserve at the end of the
+# macOS partition and must clear the root image. For the 485.708984375-GiB
+# unixnu target, the 17,603,493,888-byte root, 468-GiB Data and upstream
+# 4-MiB guard + 1-GiB log reserve fit with about 0.3 GiB left. 469 GiB does not
+# fit. This is the deliberate maximum integer size, not the old 900-GiB seed.
+"data_gib" = 468
 # The owner apfs_boot_util for the read-only root container (launchd mount-phase-1/2), with apfs-boot-shim=1.
 "boot_shims" = true
 # Mode B Stock Dolby DAP + CS35L43 HALO DSP audio server plug-in in /Library/Audio/Plug-Ins/HAL (Library/ files of addon).

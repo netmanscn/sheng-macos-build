@@ -32,12 +32,12 @@ result = "Implementation and configuration described in this section"
 [[area.evidence]]
 kind = "source"
 reference = "board.toml"
-result = "The local 1 TB build raises sheng macOS data_gib from 210 to 900 and expands [userdata] from last_lba 64007162 to 257745914, matching the tablet's 0xF2DABBB000-byte userdata partition (971.42 GiB). The installed 210 GiB Data remains untouched until the rebuilt sparse userdata image is installed."
+result = "The local 1 TB build first expanded [userdata] from last_lba 64007162 to 257745914, matching the tablet's 0xF2DABBB000-byte userdata partition (971.42 GiB), and grew macOS Data to 900 GiB. Branch dual-unixnu-half targets the planned equal-split tail partition unixnu at LBA 130420219..257745914 (521526050816 bytes, 485.708984375 GiB) with data_gib 468 and the pinned ShengUfs fork selecting GPT name unixnu. Android keeps userdata LBA 3094592..130420218 (521525768192 bytes). The tablet GPT is not split and the new image is not installed yet."
 
 [[area.evidence]]
 kind = "source"
 reference = ".github/workflows/macos-lab.yml"
-result = "When root_storage is true, the macOS lab removes the restored runtime data.dbr and inputs.json before prepare-macos-install.py so the 900 GiB seed is rebuilt rather than restored from cache."
+result = "When root_storage is true, the macOS lab removes the restored runtime data.dbr and inputs.json before prepare-macos-install.py so the configured Data seed is rebuilt rather than restored from cache."
 
 
 [[area.evidence]]
